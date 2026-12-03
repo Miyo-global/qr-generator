@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 export function Nav() {
   const path = usePathname();
+  const router = useRouter();
   const link = (href: string, text: string) => (
     <Link
       href={href}
@@ -24,7 +25,8 @@ export function Nav() {
           className="btn text-slate-700 hover:bg-slate-200"
           onClick={async () => {
             await fetch("/api/logout", { method: "POST" });
-            window.location.href = "/login";
+            router.replace("/login");
+            router.refresh();
           }}
         >
           Log out

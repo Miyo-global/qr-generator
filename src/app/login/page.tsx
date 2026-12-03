@@ -1,8 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function LoginPage() {
+  const router = useRouter();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -17,7 +19,10 @@ export default function LoginPage() {
       body: JSON.stringify({ password }),
     });
     setBusy(false);
-    if (res.ok) window.location.href = "/";
+    if (res.ok) {
+      router.replace("/");
+      router.refresh();
+    }
     else setError(((await res.json().catch(() => ({}))) as { error?: string }).error ?? "Login failed");
   }
 

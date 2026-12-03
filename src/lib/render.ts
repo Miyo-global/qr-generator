@@ -48,13 +48,13 @@ export function parseStyle(o: unknown): QrStyle {
  */
 export async function sanitizeLogo(input: Buffer): Promise<Buffer> {
   if (input.length === 0 || input.length > MAX_LOGO_BYTES) throw new Error("Logo must be 1 byte to 5 MB");
-  let meta: sharp.Metadata;
-  try {
-    meta = await sharp(input, { limitInputPixels: 40_000_000 }).metadata();
-  } catch {
-    throw new Error("Unsupported or corrupt image");
-  }
-  if (!meta.format || !LOGO_FORMATS.has(meta.format)) throw new Error(`Unsupported image type: ${meta.format}`);
+  const format = await sharp(input, { limitInputPixels: 40_000_000 })
+    .metadata()
+    .then((m) => m.format as string | undefined)
+    .catch(() => {
+      throw new Error("Unsupported or corrupt image");
+    });
+  if (!format || !LOGO_FORMATS.has(format)) throw new Error(`Unsupported image type: ${format}`);
   try {
     return await sharp(input, { limitInputPixels: 40_000_000 })
       .rotate()
@@ -63,7 +63,7 @@ export async function sanitizeLogo(input: Buffer): Promise<Buffer> {
       .toBuffer();
   } catch {
     throw new Error(
-      meta.format === "heif" ? "This HEIC file could not be decoded here. Please export it as PNG or JPG." : "Could not read image",
+      format === "heif" ? "This HEIC file could not be decoded here. Please export it as PNG or JPG." : "Could not read image",
     );
   }
 }
