@@ -55,7 +55,7 @@ export function QrTable({ rows }: { rows: Row[] }) {
   return (
     <>
       <div className="overflow-x-auto rounded-2xl bg-white shadow-sm">
-        <table className="w-full min-w-[900px] text-left text-sm">
+        <table className="w-full min-w-[1100px] text-left text-sm">
           <thead className="border-b bg-slate-50 text-xs uppercase text-slate-500">
             <tr>
               <th className="p-3">Label</th>
@@ -91,7 +91,7 @@ export function QrTable({ rows }: { rows: Row[] }) {
                 <td className="p-3 whitespace-nowrap">{fmt(r.createdAt)}</td>
                 <td className="p-3 whitespace-nowrap">{fmt(r.lastScannedAt)}</td>
                 <td className="p-3">
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex w-max gap-1">
                     <button
                       className="btn-secondary"
                       onClick={async () => {
