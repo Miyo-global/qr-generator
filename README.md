@@ -1,7 +1,7 @@
 # QR Generator (internal)
 
-Internal QR code generator. QR codes never expire: each one encodes a permanent short link on **our own domain**
-(`https://<our-domain>/q/<code>`), which redirects to a destination we can edit, stop, or reactivate at any time.
+Internal QR code generator for all of our companies and websites. QR codes never expire: each one encodes a permanent
+short link on this app's domain (`https://qr-generator-miyogloball.vercel.app/q/<code>`), which redirects to a destination we can edit, stop, or reactivate at any time.
 No third-party QR service, no trial, no scan limit.
 
 Stack: Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Postgres (Neon / Vercel Postgres) via Drizzle ·
@@ -52,7 +52,7 @@ Stack: Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Postgres (Neon
 | `DATABASE_URL` | Postgres URL. On Vercel use the **pooled** Neon URL (`...-pooler...`, `sslmode=require`). |
 | `ADMIN_PASSWORD_HASH` | Output of `npm run hash-password -- 'your-password'` (format `salt:hash`). |
 | `SESSION_SECRET` | Random string, ≥ 32 chars: `openssl rand -hex 32`. Changing it logs everyone out. |
-| `NEXT_PUBLIC_BASE_URL` | Our custom domain, e.g. `https://qr.miyoglobal.com`. **Never a `*.vercel.app` URL.** |
+| `NEXT_PUBLIC_BASE_URL` | The app's permanent domain. Production: `https://qr-generator-miyogloball.vercel.app`. Never a per-deployment URL (`qr-generator-<hash>-...vercel.app`). |
 
 ## Local setup
 
@@ -66,6 +66,10 @@ npm run dev
 
 Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
 
+## Live
+
+https://qr-generator-miyogloball.vercel.app (Vercel team `miyogloball`, Neon project `qr-generator`).
+
 ## Deploy to Vercel
 
 1. Create a Postgres database: Vercel → Storage → Neon (or neon.tech directly).
@@ -73,7 +77,8 @@ Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
 3. Set the four env vars above for Production (and Preview if used).
 4. Run the migrations once against the production DB: `DATABASE_URL=<prod url> npm run db:migrate`.
    Do this again whenever a new file appears in `drizzle/`.
-5. Add the custom domain in Vercel → Project → Domains, and set `NEXT_PUBLIC_BASE_URL` to it. Redeploy.
+5. Set `NEXT_PUBLIC_BASE_URL` to the project's stable production domain (`https://qr-generator-miyogloball.vercel.app`) and redeploy.
+   Do not rename the Vercel project or move it to another team: that changes this domain and breaks every printed QR.
 6. Smoke test: log in, create a QR, scan it with a phone.
 
 Request bodies on Vercel are limited to 4.5 MB. Logos over 4 MB are shrunk in the browser before upload; the server
